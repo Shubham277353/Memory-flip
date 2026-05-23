@@ -1,7 +1,7 @@
 import {useEffect, useState } from "react";
 import DisplayList from "./displayList";
 
-export default function DragonBallImages(){
+export default function FetchingData(){
     const [data,setData] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
     

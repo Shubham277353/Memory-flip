@@ -1,8 +1,8 @@
 import './App.css'
-import DragonBallImages from './components/fetchedList'
+import FetchingData from './components/fetchedList'
 
 export default function App(){
     return(
-        <DragonBallImages />
+        <FetchingData />
     )
 }
