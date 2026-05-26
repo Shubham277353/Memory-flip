@@ -5,10 +5,11 @@ export default function DisplayList({ list }) {
 
   useEffect(() => {
     function shuffle() {
+      // Using fisher-yates shuffle algorithm to shuffle this array.
       let shuffled = [...charList];
       let currentIndex = shuffled.length - 1;
-      while (currentIndex !== 0) {
-        let randIndex = Math.floor(Math.random() * currentIndex + 1);
+      while (currentIndex >= 0) {
+        let randIndex = Math.floor(Math.random() * (currentIndex + 1));
         let temp = shuffled[currentIndex];
         shuffled[currentIndex] = shuffled[randIndex];
         shuffled[randIndex] = temp;
@@ -19,11 +20,7 @@ export default function DisplayList({ list }) {
     shuffle();
   },[]);
 
-  if (list.length === 0) {
-    return <h1>No characters found! The array is empty.</h1>;
-  }
 
-  // Using fisher-yates shuffle algorithm to shuffle this array.
 
   return (
     <div>
