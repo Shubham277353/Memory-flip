@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import "../style/displayList.css"
 
 export default function DisplayList({ list }) {
   const [charList, setCharList] = useState([...list]);
@@ -23,10 +24,10 @@ export default function DisplayList({ list }) {
 
 
   return (
-    <div>
+    <div className="card-container">
       {charList.map((item) => {
         return (
-          <div className="character-cards" key={item.id}>
+          <div className="character-card" key={item.id}>
             <img
               src={`${item.image}`}
               alt="dragon ball cartoon characte images."
