@@ -27,10 +27,10 @@ export default function DisplayList({ list }) {
     <div className="card-container">
       {charList.map((item) => {
         return (
-          <div className="character-card" key={item.id}>
+          <div onClick={(e)=> handleClick(item.id,)} className="character-card" key={item.id}>
             <img
               src={`${item.image}`}
-              alt="dragon ball cartoon characte images."
+              alt="dragon ball cartoon character images."
             />
           </div>
         );
