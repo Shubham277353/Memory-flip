@@ -53,7 +53,7 @@ export default function DisplayList({ list }) {
 
   return (
     <>
-      <Modal status={gameStatus} restart={handleRestart} />
+      {status !== "playing" ? <Modal status={gameStatus} restart={handleRestart} /> : null}
       <div className="main-container">
         <header>
           <h1 className="nav-heading">DBZ Memory Card Game</h1>

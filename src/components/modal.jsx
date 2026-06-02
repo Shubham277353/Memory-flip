@@ -1,24 +1,25 @@
+import "../style/modal.css";
+
 export default function Modal({ status, restart }) {
   return (
-    <div className="modal-container">
-      {status === "won" ? (
-        <>
-          <div>
-            <h1>You Won!</h1>
+    <div className="modal-overlay">
+      <div className="modal-box">
+        {status === "won" ? (
+          <div className="modal-content won">
+            <h1>You Won! 🎉</h1>
             <p>Your Memory is quite sharp 😉</p>
           </div>
-        </>
-      ) : (
-        <>
-          <div>
-            <h1>You Lost!</h1>
-            <p>Try again</p>
+        ) : (
+          <div className="modal-content lost">
+            <h1>You Lost! 💥</h1>
+            <p>Don't sweat it. Give it another shot!</p>
           </div>
-        </>
-      )}
-      <button className="restart-btn" onClick={restart}>
-        Restart
-      </button>
+        )}
+        
+        <button className="restart-btn" onClick={restart}>
+          Play Again
+        </button>
+      </div>
     </div>
   );
 }
