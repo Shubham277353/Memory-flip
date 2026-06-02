@@ -1,11 +1,57 @@
+/* ==========================================================================
+   🕹️ HEADER & NAVIGATION STYLES
+   ========================================================================== */
+header {
+  display: flex;
+  justify-content: space-between; /* Pushes title to left, score to right */
+  align-items: center;            /* Centers them perfectly vertically */
+  
+  background-color: #ffffff;
+  padding: 15px 40px;             /* Breathing room inside the header */
+  margin-bottom: 10px;            /* Clear separation before the cards start */
+  
+  /* Gives the header a clean bottom border and subtle depth shadow */
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
+}
+
+.nav-heading {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 1.5rem;              /* Clean, crisp size (not overwhelmingly massive) */
+  font-weight: 800;               /* Extra bold for that game logo feel */
+  color: #1f2937;                 /* Dark slate gray instead of harsh pure black */
+  margin: 0;                      /* Clears default browser h1 margins */
+  letter-spacing: -0.5px;
+}
+
+.score {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0;
+  
+  /* Styled like a premium pill badge */
+  background-color: #eff6ff;     /* Soft blue background */
+  color: #1d4ed8;                 /* Deep royal blue text */
+  padding: 8px 18px;
+  border-radius: 9999px;          /* Makes it a perfect pill shape */
+  border: 1px solid #bfdbfe;
+  
+  /* Subtle pop effect when the score changes */
+  transition: all 0.2s ease;
+}
+
+
+/* ==========================================================================
+   🃏 CARD GRID STYLES (Kept intact)
+   ========================================================================== */
 .card-container {
   display: grid;
-  /* Reduced minmax slightly to fit more cards cleanly across the screen */
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
   grid-auto-rows: auto; 
-  gap: 20px; /* Using explicit fallback if your var isn't loaded */
+  gap: 20px; 
   padding: 30px;
-  background-color: #f3f4f6; /* Subtle off-white background for the page so white cards pop */
+  background-color: #f3f4f6; 
 }
 
 .character-card {
@@ -41,6 +87,28 @@
   filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.08));
   transition: transform 0.25s ease;
 }
+
 .character-card:hover img {
   transform: scale(1.05);
+}
+
+body, .card-container {
+  background-color: #fcf6f0; /* A very soft, warm orange-tinted cream background */
+}
+
+.character-card {
+  background-color: #ffffff;
+  border: 1px solid #fae3d1; /* Subtle warm border */
+}
+
+.character-card:hover {
+  border-color: #f97316; /* DBZ Orange border pop on hover! */
+  /* Giving the hover shadow an extremely subtle warm orange glow */
+  box-shadow: 0 20px 25px -5px rgba(249, 115, 22, 0.1), 0 10px 10px -5px rgba(249, 115, 22, 0.05);
+}
+
+.score {
+  background-color: #fff7ed; /* Soft orange badge */
+  color: #ea580c;           /* Deep orange text */
+  border: 1px solid #ffedd5;
 }

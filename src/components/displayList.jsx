@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import "../style/displayList.css";
+import Modal from "./modal";
 
 export default function DisplayList({ list }) {
   const [charList, setCharList] = useState([...list]);
   const [selectedChars, setSelectedChars] = useState([]);
   const [score, setScore] = useState(0);
+  const [gameStatus, setGameStatus] = useState("playing");
 
   function shuffle() {
     // Using fisher-yates shuffle algorithm to shuffle this array.
@@ -21,17 +23,21 @@ export default function DisplayList({ list }) {
   }
 
   useEffect(() => {
-    shuffle();
+    if (gameStatus === "playing") {
+      shuffle();
+    }
   }, []);
 
-  function handleDuplicate() {
+  function handleRestart() {
     setScore(0);
+    setGameStatus("playing");
     setSelectedChars([]);
+    shuffle();
   }
 
   function handleClick(selectedId) {
     if (selectedChars.includes(selectedId)) {
-      handleDuplicate();
+      setGameStatus("lost");
     } else {
       setScore(score + 1);
       const newSelectedChar = [...selectedChars, selectedId];
@@ -39,32 +45,39 @@ export default function DisplayList({ list }) {
       shuffle();
       console.log(selectedChars);
     }
+
+    if (score === 20) {
+      setGameStatus("won");
+    }
   }
 
   return (
-    <div className="main-container">
-      <header>
-        <h1>DBZ Memory Card Game</h1>
-        <h1>Score: {score}</h1>
-      </header>
-      <main>
-        <div className="card-container">
-          {charList.map((item) => {
-            return (
-              <div
-                onClick={() => handleClick(item.id)}
-                className="character-card"
-                key={item.id}
-              >
-                <img
-                  src={`${item.image}`}
-                  alt="dragon ball cartoon character images."
-                />
-              </div>
-            );
-          })}
-        </div>
-      </main>
-    </div>
+    <>
+      <Modal status={gameStatus} restart={handleRestart} />
+      <div className="main-container">
+        <header>
+          <h1 className="nav-heading">DBZ Memory Card Game</h1>
+          <h1 className="score">Score: {score}</h1>
+        </header>
+        <main>
+          <div className="card-container">
+            {charList.map((item) => {
+              return (
+                <div
+                  onClick={() => handleClick(item.id)}
+                  className="character-card"
+                  key={item.id}
+                >
+                  <img
+                    src={`${item.image}`}
+                    alt="dragon ball cartoon character images."
+                  />
+                </div>
+              );
+            })}
+          </div>
+        </main>
+      </div>
+    </>
   );
 }
