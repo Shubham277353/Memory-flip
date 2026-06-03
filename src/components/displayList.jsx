@@ -6,6 +6,7 @@ export default function DisplayList({ list }) {
   const [charList, setCharList] = useState([...list]);
   const [selectedChars, setSelectedChars] = useState([]);
   const [score, setScore] = useState(0);
+  const [bestScore, setBestScore] = useState(0);
   const [gameStatus, setGameStatus] = useState("playing");
 
   function shuffle() {
@@ -44,20 +45,23 @@ export default function DisplayList({ list }) {
       setSelectedChars(newSelectedChar);
       shuffle();
       console.log(selectedChars);
-    }
-
-    if (score === 20) {
-      setGameStatus("won");
+      newSelectedChar.length === 20 ? setGameStatus("won") : null;
     }
   }
 
   return (
     <>
-      {status !== "playing" ? <Modal status={gameStatus} restart={handleRestart} /> : null}
+      {console.log(gameStatus)}
+      {gameStatus !== "playing" ? (
+        <Modal score={score} status={gameStatus} restart={handleRestart} />
+      ) : null}
       <div className="main-container">
         <header>
           <h1 className="nav-heading">DBZ Memory Card Game</h1>
-          <h1 className="score">Score: {score}</h1>
+          <div>
+            <h1 className="score">Best Score: {bestScore} </h1>
+            <h1 className="score">Score: {score}</h1>
+          </div>
         </header>
         <main>
           <div className="card-container">
