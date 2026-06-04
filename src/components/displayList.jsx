@@ -30,7 +30,7 @@ export default function DisplayList({ list }) {
     if (gameStatus === "playing") {
       shuffle();
     }
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   function handleRestart() {
     setScore(0);
