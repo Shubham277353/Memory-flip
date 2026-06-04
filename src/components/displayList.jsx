@@ -36,6 +36,13 @@ export default function DisplayList({ list }) {
     shuffle();
   }
 
+  function setNewBestScore(newScore){
+    if(bestScore < newScore){
+      setBestScore(newScore);
+    }
+  }
+
+
   function handleClick(selectedId) {
     if (selectedChars.includes(selectedId)) {
       setGameStatus("lost");
@@ -53,7 +60,7 @@ export default function DisplayList({ list }) {
     <>
       {console.log(gameStatus)}
       {gameStatus !== "playing" ? (
-        <Modal score={score} status={gameStatus} restart={handleRestart} />
+        <Modal score={score} status={gameStatus} restart={handleRestart} bestScore={setNewBestScore} />
       ) : null}
       <div className="main-container">
         <header>
