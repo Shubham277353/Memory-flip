@@ -2,6 +2,8 @@ import "../style/modal.css";
 
 export default function Modal({ score, status, restart, bestScore }) {
   bestScore(score);
+  localStorage.setItem("BESTSCORE", score);
+
   return (
     <div className="modal-overlay">
       <div className="modal-box">

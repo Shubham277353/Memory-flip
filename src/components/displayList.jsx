@@ -6,7 +6,10 @@ export default function DisplayList({ list }) {
   const [charList, setCharList] = useState([...list]);
   const [selectedChars, setSelectedChars] = useState([]);
   const [score, setScore] = useState(0);
-  const [bestScore, setBestScore] = useState(0);
+  const [bestScore, setBestScore] = useState(() => {
+    const savedScore = localStorage.getItem("BESTSCORE");
+    return savedScore ? Number(savedScore) : 0;
+  });
   const [gameStatus, setGameStatus] = useState("playing");
 
   function shuffle() {
