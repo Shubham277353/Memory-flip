@@ -1,45 +1,29 @@
-/* ==========================================================================
-   🎯 MODAL BACKDROP (OVERLAY)
-   ========================================================================== */
 .modal-overlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
-  
-  /* Dim background color */
   background-color: rgba(15, 23, 42, 0.6); 
-  
-  /* Modern Glassmorphism blur effect over the game cards */
   backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px); /* Safari support */
-  
-  /* Centers the modal box perfectly on the screen */
+  -webkit-backdrop-filter: blur(8px); 
   display: flex;
   justify-content: center;
   align-items: center;
-  
-  z-index: 9999; /* Ensures it sits on top of absolutely everything else */
+  z-index: 9999; 
 }
 
-/* ==========================================================================
-   📦 THE MODAL CARD
-   ========================================================================== */
 .modal-box {
   background-color: #ffffff;
   padding: 40px;
   border-radius: 24px;
   text-align: center;
   width: 90%;
-  max-width: 400px; /* Prevents it from getting too wide on desktop */
-  
-  /* Massive premium shadow to give the modal weight and height */
+  max-width: 400px; 
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   border: 1px solid #e5e7eb;
 }
 
-/* Typography Inside Content */
 .modal-content h1 {
   font-family: 'Impact', 'Arial Black', sans-serif;
   font-size: 2.5rem;
@@ -50,78 +34,91 @@
 
 .modal-content p {
   font-family: system-ui, -apple-system, sans-serif;
-  color: #64748b; /* Soft slate gray text */
+  color: #64748b; 
   font-size: 1.1rem;
-  margin: 0 0 30px 0; /* Huge gap right before the button */
+  margin: 0 0 30px 0; 
 }
 
-/* Dynamic State Colors */
 .modal-content.won h1 {
-  color: #16a34a; /* Vibrant Green for Victory */
+  color: #16a34a; 
 }
 
 .modal-content.lost h1 {
-  color: #dc2626; /* Vibrant Red for Loss */
+  color: #dc2626; 
 }
 
-/* ==========================================================================
-   🎮 RESTART BUTTON
-   ========================================================================== */
 .restart-btn {
   font-family: system-ui, -apple-system, sans-serif;
   font-size: 1.1rem;
   font-weight: 700;
   color: #ffffff;
-  background-color: #2563eb; /* Primary Blue */
-  
+  background-color: #2563eb; 
   border: none;
   border-radius: 12px;
   padding: 14px 32px;
-  width: 100%; /* Spans across the bottom of the card */
-  
+  width: 100%; 
   box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
-/* Button Interactive Effects */
 .restart-btn:hover {
-  background-color: #1d4ed8; /* Darker blue on hover */
-  transform: translateY(-2px); /* Slight pop up */
+  background-color: #1d4ed8; 
+  transform: translateY(-2px); 
   box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
 }
 
 .restart-btn:active {
-  transform: translateY(0); /* Resets down when clicked physically */
+  transform: translateY(0); 
 }
 
-/* ==========================================================================
-   📊 MODAL SCORE BADGE
-   ========================================================================== */
 .modal-score {
   font-family: system-ui, -apple-system, sans-serif;
-  font-size: 1.4rem;             /* Makes it larger and more readable */
-  font-weight: 700;              /* Bold numbers */
-  color: #1e2937;                /* Dark gray text to stand out */
-  
-  /* Centers it and styles it like a clean highlighted badge */
-  background-color: #f3f4f6;     /* Light gray pill container background */
+  font-size: 1.4rem; 
+  font-weight: 700; 
+  color: #1e2937; 
+  background-color: #f3f4f6; 
   padding: 8px 20px;
-  width: fit-content;            /* Container only stretches to wrap the text */
-  margin: 15px auto;             /* Centers the pill horizontally and adds vertical spacing */
-  border-radius: 9999px;         /* Perfect pill shape */
+  width: fit-content; 
+  margin: 15px auto; 
+  border-radius: 9999px; 
   border: 1px solid #e5e7eb;
 }
 
-/* Optional: Make the background color change based on win/loss conditions */
 .won .modal-score {
-  background-color: #f0fdf4;     /* Soft green background for winning */
+  background-color: #f0fdf4;
   color: #16a34a;
   border-color: #bbf7d0;
 }
 
 .lost .modal-score {
-  background-color: #fef2f2;     /* Soft red background for losing */
+  background-color: #fef2f2;
   color: #dc2626;
   border-color: #fecaca;
+}
+
+@media (max-width: 480px) {
+  .modal-box {
+    padding: 24px 20px;
+    width: 85%;          
+  }
+
+  .modal-content h1 {
+    font-size: 2rem;
+  }
+
+  .modal-score {
+    font-size: 1.2rem;
+    padding: 6px 16px;
+  }
+
+  .modal-content p {
+    font-size: 1rem;
+    margin-bottom: 20px;
+  }
+
+  .restart-btn {
+    padding: 12px 24px;
+    font-size: 1rem;
+  }
 }

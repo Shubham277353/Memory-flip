@@ -1,88 +1,92 @@
-/* ==========================================================================
-   🕹️ HEADER & NAVIGATION STYLES
-   ========================================================================== */
 header {
   display: flex;
-  justify-content: space-between; /* Pushes title to left, score to right */
-  align-items: center;            /* Centers them perfectly vertically */
-  
+  justify-content: space-between;
+  align-items: center;
   background-color: #ffffff;
-  padding: 15px 40px;             /* Breathing room inside the header */
-  margin-bottom: 10px;            /* Clear separation before the cards start */
-  
-  /* Gives the header a clean bottom border and subtle depth shadow */
+  padding: 18px 40px;
   border-bottom: 1px solid #e5e7eb;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
+  box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .nav-heading {
   font-family: system-ui, -apple-system, sans-serif;
-  font-size: 1.5rem;              /* Clean, crisp size (not overwhelmingly massive) */
-  font-weight: 800;               /* Extra bold for that game logo feel */
-  color: #1f2937;                 /* Dark slate gray instead of harsh pure black */
-  margin: 0;                      /* Clears default browser h1 margins */
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #1f2937;
+  margin: 0;
   letter-spacing: -0.5px;
+  flex: 1;
+}
+
+.score-wrapper {
+  display: flex;
+  gap: 12px;
+  align-items: center;
 }
 
 .score {
   font-family: system-ui, -apple-system, sans-serif;
-  font-size: 1.2rem;
-  font-weight: 600;
+  font-size: 1.1rem;
+  font-weight: 700;
   margin: 0;
-  
-  /* Styled like a premium pill badge */
-  background-color: #eff6ff;     /* Soft blue background */
-  color: #1d4ed8;                 /* Deep royal blue text */
   padding: 8px 18px;
-  border-radius: 9999px;          /* Makes it a perfect pill shape */
-  border: 1px solid #bfdbfe;
-  
-  /* Subtle pop effect when the score changes */
+  border-radius: 9999px;
+  background-color: #fff7ed;
+  color: #ea580c;
+  border: 1px solid #ffedd5;
   transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
+.score.best {
+  background-color: #f3f4f6;
+  color: #4b5563;
+  border: 1px solid #e5e7eb;
+}
 
-/* ==========================================================================
-   🃏 CARD GRID STYLES (Kept intact)
-   ========================================================================== */
 .card-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
-  grid-auto-rows: auto; 
-  gap: 20px; 
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-auto-rows: auto;
+  gap: 20px;
   padding: 30px;
-  background-color: #f3f4f6; 
+  background-color: #fcf6f0;
+  height: calc(100vh - 140px);
+  overflow-y: auto;
+  align-content: start;
 }
 
 .character-card {
   background-color: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #fae3d1;
   border-radius: 16px;
-  
   display: flex;
-  flex-direction: column; 
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  
-  padding: 20px; 
-  height: 280px;
+  padding: 15px;
+  height: 240px;
   position: relative;
   overflow: hidden;
-  
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
   transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s;
 }
 
 .character-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  border-color: #3b82f6;
+  transform: translateY(-6px);
   cursor: pointer;
+  border-color: #f97316;
+  box-shadow: 0 15px 20px -5px rgba(249, 115, 22, 0.1), 0 8px 8px -5px rgba(249, 115, 22, 0.05);
 }
 
 .character-card img {
-  width: 85%;
-  height: 85%; 
+  width: auto;
+  height: auto;
+  max-width: 90%;
+  max-height: 85%;
   object-fit: contain;
   filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.08));
   transition: transform 0.25s ease;
@@ -92,23 +96,47 @@ header {
   transform: scale(1.05);
 }
 
-body, .card-container {
-  background-color: #fcf6f0; /* A very soft, warm orange-tinted cream background */
+body {
+  background-color: #fcf6f0;
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
 }
 
-.character-card {
-  background-color: #ffffff;
-  border: 1px solid #fae3d1; /* Subtle warm border */
-}
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px 20px;
+    text-align: center;
+  }
 
-.character-card:hover {
-  border-color: #f97316; /* DBZ Orange border pop on hover! */
-  /* Giving the hover shadow an extremely subtle warm orange glow */
-  box-shadow: 0 20px 25px -5px rgba(249, 115, 22, 0.1), 0 10px 10px -5px rgba(249, 115, 22, 0.05);
-}
+  .nav-heading {
+    font-size: 1.3rem;
+    flex: none;
+  }
 
-.score {
-  background-color: #fff7ed; /* Soft orange badge */
-  color: #ea580c;           /* Deep orange text */
-  border: 1px solid #ffedd5;
+  .score-wrapper {
+    width: 100%;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .score {
+    font-size: 0.95rem;
+    padding: 6px 14px;
+  }
+
+  .card-container {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    padding: 15px;
+    height: calc(100vh - 160px);
+  }
+
+  .character-card {
+    height: 180px;
+    padding: 10px;
+    border-radius: 12px;
+  }
 }

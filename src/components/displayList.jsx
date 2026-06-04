@@ -36,12 +36,11 @@ export default function DisplayList({ list }) {
     shuffle();
   }
 
-  function setNewBestScore(newScore){
-    if(bestScore < newScore){
+  function setNewBestScore(newScore) {
+    if (bestScore < newScore) {
       setBestScore(newScore);
     }
   }
-
 
   function handleClick(selectedId) {
     if (selectedChars.includes(selectedId)) {
@@ -60,14 +59,19 @@ export default function DisplayList({ list }) {
     <>
       {console.log(gameStatus)}
       {gameStatus !== "playing" ? (
-        <Modal score={score} status={gameStatus} restart={handleRestart} bestScore={setNewBestScore} />
+        <Modal
+          score={score}
+          status={gameStatus}
+          restart={handleRestart}
+          bestScore={setNewBestScore}
+        />
       ) : null}
       <div className="main-container">
         <header>
           <h1 className="nav-heading">DBZ Memory Card Game</h1>
-          <div>
-            <h1 className="score">Best Score: {bestScore} </h1>
-            <h1 className="score">Score: {score}</h1>
+          <div className="score-wrapper">
+            <span className="score">Score: {score}</span>
+            <span className="score best">Best Score: {bestScore}</span>
           </div>
         </header>
         <main>
