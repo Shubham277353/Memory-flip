@@ -140,3 +140,36 @@ body {
     border-radius: 12px;
   }
 }
+
+
+/* Instruction pop up */
+
+.info-btn {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  padding: 8px 14px;
+  border-radius: 9999px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #4b5563;
+  font-family: system-ui, sans-serif;
+  transition: all 0.2s ease;
+}
+
+.info-btn:hover {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+}
+
+.rules-list {
+  text-align: left;
+  font-family: system-ui, sans-serif;
+  color: #4b5563;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  padding-left: 20px;
+}
+
+.rules-list li {
+  margin-bottom: 8px;
+}

@@ -11,6 +11,7 @@ export default function DisplayList({ list }) {
     return savedScore ? Number(savedScore) : 0;
   });
   const [gameStatus, setGameStatus] = useState("playing");
+  const [showInstructions, setShowInstructions] = useState(false);
 
   function shuffle() {
     // Using fisher-yates shuffle algorithm to shuffle this array.
@@ -73,6 +74,12 @@ export default function DisplayList({ list }) {
         <header>
           <h1 className="nav-heading">DBZ Memory Card Game</h1>
           <div className="score-wrapper">
+            <button
+              className="info-btn"
+              onClick={() => setShowInstructions(true)}
+            >
+              ❓ Rules
+            </button>
             <span className="score">Score: {score}</span>
             <span className="score best">Best Score: {bestScore}</span>
           </div>
@@ -94,6 +101,35 @@ export default function DisplayList({ list }) {
               );
             })}
           </div>
+          {showInstructions && (
+            <div className="modal-overlay">
+              <div className="modal-box">
+                <div className="modal-content">
+                  <h1 style={{ color: "#ea580c" }}>How To Play ?</h1>
+                  <p>The rules are simple:</p>
+                  <ul className="rules-list">
+                    <li>
+                      After every single click the cards shuffle.
+                    </li>
+                    <li>
+                      Clicking a character you haven't selected yet gives you{" "}
+                      <strong>+1 point</strong>.
+                    </li>
+                    <li>
+                      Clicking the same character twice means{" "}
+                      <strong>Game Over!</strong>
+                    </li>
+                  </ul>
+                </div>
+                <button
+                  className="restart-btn"
+                  onClick={() => setShowInstructions(false)}
+                >
+                  Got it
+                </button>
+              </div>
+            </div>
+          )}
         </main>
       </div>
     </>
